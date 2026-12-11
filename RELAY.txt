@@ -1,2 +1,2 @@
 # Current Dream Walk relay URL (may rotate; pull latest)
-https://lime-patents-saved-adds.trycloudflare.com
+https://legacy-virtue-soa-resumes.trycloudflare.com
