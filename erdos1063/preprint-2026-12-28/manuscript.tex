@@ -1,0 +1,214 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\lc}{\operatorname{lcm}}
+\newcommand{\ord}{\operatorname{ord}}
+\title{A sharper upper bound and the exact period in Erd\H{o}s--Selfridge problem 1063}
+\author{Jason Abelli\\\small Independent researcher; AI-assisted preprint}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $n_k$ denote the least $n\ge2k$ for which exactly one of the integers $n-i$, $0\le i<k$, fails to divide $\binom nk$. We give an explicit local residue classification at every prime, and prove that the least eventual period of admissibility is $\lc(1,\ldots,k)\lc(1,\ldots,\lfloor k/2\rfloor)$ for $k\ge3$. The classical full-period density approach does not by itself control the least hit. By using separated sets of residues in a translated difference construction, we obtain the proposed improvement
+\[
+ \log n_k\le \frac{k}{\log k}\left(\log\log k+\log\log\log k+\log 2-\kappa+o(1)\right),
+\]
+where $\kappa=\int_0^1\log\lfloor(1-\{1/x\})^{-1}\rfloor\,dx$ and $0.12006365<\log 2-\kappa<0.12006382$. The established leading order is unchanged. An independent C++ interval-join search reproduces 17 computational minima beyond the continuous table through $k=140$, covering 2,582 exceptional indices and 362,960,513 joined candidates. The new claims have been reviewed internally; external human review and formalization remain outstanding. The full first-hit asymptotic remains open.
+\end{abstract}
+\noindent\fbox{\begin{minipage}{0.94\linewidth}\small\textbf{Human verification and scope.} Partial results only; the full growth question remains open. Proofs are presented for human scrutiny, with exact arithmetic, source, run receipts and independent AI audits. The quick Python verifier checks the stated witnesses, not exhaustive minimality or the asymptotic proof. No external human referee or Lean formalization of the new results is claimed. AI assistance: OpenAI ChatGPT (Dot/Gabbie) and Google Gemini (Gem), under the author's direction.\end{minipage}}\par\smallskip
+\noindent\textbf{MSC 2020:} 11B65, 11A05, 11Y55.\par
+
+
+\section{Background and scope}
+The problem was posed by Erd\H{o}s and Selfridge \cite{erdos}, and Monier \cite{monier} established $n_k\le k!$; Cambie gave $n_k\le k\,\lc(1,\ldots,k-1)$. Subsequent divisibility conditions by rickyc and subexponential constructions by Cipollini and White are documented by Lee and Formal Conjectures \cite{fc,lee,white}. Formal Conjectures reports a Lean formalization of an upper bound having the additive constant $\log 2$ in the scale above (LEAP, Kung et al. \cite{leap}). Leung's December 10 Palomar deposit \cite{leung} gives the weaker leading estimate $n_k=O(\exp(12k\log\log k/\log k))$; it does not supersede the LEAP comparator. Lee's October 23 Palomar deposit \cite{leepalomar} proves an explicit lower bound and exceptional-index divisibility, distinct from our period refinement, additive-constant proposal and finite search. Lee \cite{lee} gives a carry-based local classification, a sufficient period equal to the squared least common multiple, an exact CRT density formula and a rigorous leading and second-order density asymptotic. The present density argument is a reproduction and a simplification of the small-prime computation, not a priority claim for Lee's asymptotic. Lee independently reproduced the author's July 2026 values at $60\le k\le75$ and formalized the structural divisibility law \cite{leeissue}. We distinguish those established results from the period refinement, proposed upper-bound improvement and finite computational extensions below. The sequence is catalogued as OEIS A389360 \cite{oeis}; the earlier b-file through $k=59$ is credited to Chai Wah Wu and prior values to Stijn Cambie. We do not solve the conjectured first-hit asymptotic.
+
+\section{All-prime residue characterization}
+Write $v_p$ for the usual valuation, $L=\lfloor\log_p k\rfloor$, $t=p^L$, and
+\[
+d_p(x)=\sum_{j=1}^L\mathbf1_{x\bmod p^j\ge k\bmod p^j},
+\quad U_p(e)=\lfloor\log_p\max(e,k-1-e)\rfloor .
+\]
+Fix $k\ge3$, $n\ge2k$ and an index $e\in[0,k-1]$.
+\begin{lemma}
+The indices failing at $p\le k$ are contained in $\{e\}$ if and only if one of these disjoint alternatives holds:
+\begin{align*}
+& n\bmod p^j<k\bmod p^j\quad(1\le j\le L);\\
+& d_p(e)>0,\qquad n\equiv e\pmod{p^{U_p(e)+d_p(e)}}.
+\end{align*}
+\end{lemma}
+\begin{proof}
+For $q=p^j$ the block of $k$ consecutive integers ending at $n$ contains $\lfloor k/q\rfloor+\mathbf1_{n\bmod q<k\bmod q}$ multiples of $q$. Thus Legendre's formula gives $v_p\binom nk=M-d_p(n)$, where $M=\max_{0\le i<k}v_p(n-i)\ge L$. The levels above $L$ contribute exactly $M-L$. If $d_p(n)=0$ no index fails. Otherwise every maximal valuation fails, so $e$ must be the unique maximum; $n\equiv e\pmod{p^L}$ and $d_p(n)=d_p(e)$. All other valuations then equal $v_p(e-i)$, whose maximum is $U_p(e)$. The condition is precisely $M\ge U_p(e)+d_p(e)$. Conversely this congruence implies $U_p(e)+d_p(e)\ge L$ (as $U_p(e)\ge L-1$), a unique maximal valuation and the stated failure set. If $p>k$, the block contains at most one multiple of $p$, and $p$ causes no failure. Finally, for $p\mid k$ the first ordinary inequality is impossible. Hence a global admissible integer has exactly one exception, and the index families are disjoint.
+\end{proof}
+
+\section{Least eventual period}
+\begin{theorem}
+For $k\ge3$ the least eventual period of admissibility is
+\[
+T_k=\lc(1,\ldots,k)\,\lc(1,\ldots,\lfloor k/2\rfloor).
+\]
+For $k=2$ every $n\ge4$ is admissible, so the period is $1$.
+\end{theorem}
+\begin{proof}
+Put $H_p=2L-\mathbf1_{2t>k}$, where $t=p^L$. When $2t\le k$, $U_p(e)+d_p(e)\le2L$; when $2t>k$ and $U_p(e)=L$, the top deficiency vanishes because $e\bmod t<k-t$. Otherwise $U_p(e)\le L-1$. In both cases the bound $H_p$ is attained at $e=t-1$. Since $H_p\ge L$ for $k\ge3$, the lemma proves sufficiency of $T=\prod p^{H_p}$, exactly the displayed product.
+
+To prove necessity, it suffices to rule out $T/p$ for each $p\mid T$: the greatest common divisor of two eventual periods is also a period on the periodic tail. Suppose $H_p>L$ and choose $e=t-1$, $n_0\equiv e\pmod T$ with $n_0\ge2k$. It is admissible at all primes. Shifting by $T/p$ preserves the lowest $L$ $p$-digits; the deficiency stays $L$ and ordinary admission at $p$ is impossible. If $2t>k$, only the index $e$ in the block has these lower digits, and the shift destroys the required $p^{H_p}$ congruence. If $2t\le k$ and $L\ge2$, any potential exceptional index with those digits has $U=L$; but the new residue modulo $p^{2L}$ is $e+c p^{2L-1}$ with $1\le c<p$, outside the index range because $p^{2L-1}\ge p^{L+1}>k$.
+
+It remains in this case to handle $L=1$, $2p\le k<p^2$. A possible new exception would be $e'=p-1+cp<k$. Pick a prime $q\ne p$ dividing $k$, which exists because $k$ is not a power of $p$. At the unchanged $q$ coordinate, the ordinary branch is impossible and the lemma requires $q^{L_q}\mid e'-e=cp$. This is impossible: if $q<p$ then $q^{L_q}>k/q>k/p>c$, and if $q>p$ then $q^{L_q}\ge q>p>c$.
+
+If $H_p=L=1$, then $p>k/2$. For $p<k$ choose $e=0$ and $n_0\equiv0\pmod T$. A different prime divisor $q$ of $k$ forces its unchanged unique bad index to remain $0$. Repeated shifts by $T/p$ traverse all residues modulo $p$; the nonempty proper ordinary interval $[0,k-p)$ must be left eventually, while the exceptional branch for $e=0$ is unavailable. If $p=k$ is an odd prime, choose $e=1$, $n_0\equiv1\pmod T$. At $q=2$ the unchanged local deficiency is positive because $k$ is odd. Its unique bad index stays $1$; the $p=k$ coordinate demands $n\equiv1\pmod p$, which is changed by $T/p$. All required prime powers are therefore necessary.
+\end{proof}
+
+\section{Exact density and the fixed-exception loss}
+Let $a_j$ be the base-$p$ digits of $k$ and $O_p=a_0\prod_{j=1}^{L-1}(1+a_j)$. The ordinary digit inequalities are equivalent to $n_0<a_0$ and $n_j\le a_j$ for $1\le j<L$. In particular their count is $O_p$, without enumerating residues. The lemma and CRT give the exact all-prime version of Lee's density formula:
+\[
+ A_{p,e}=\frac{O_p}{p^L}+\mathbf1_{d_p(e)>0}p^{-U_p(e)-d_p(e)},\quad
+ \delta_e=\prod_{p\le k}A_{p,e},\quad \delta=\sum_{e=0}^{k-1}\delta_e .
+\]
+Lee proves $\log(1/\delta)\sim Ck/\log k$, $C=\sum_{m\ge1}\log(1+1/m)/m$, and a second-order expansion \cite{lee}. A direct bound on the loss from fixing $e=0$ follows. For $p\nmid k$, $A_{p,e}/A_{p,0}\le1+1/(k\bmod p)$, since $U_p(e)+d_p(e)\ge L$ whenever $d_p(e)>0$. For $p\mid k$, $d_p(e)\ge v_p(k)$ and $U_p(e)\ge U_p(0)-1$ give ratio at most $p$. It follows that
+\[
+ 1\le\frac\delta{\delta_0}
+ \le k\operatorname{rad}(k)\prod_{p\nmid k,\ p\le k}
+ \left(1+\frac1{k\bmod p}\right),
+ \qquad \log(\delta/\delta_0)=O((\log k)^2).
+\]
+Indeed the primes having remainder $r>0$ divide $k-r$, and their number is at most $\log_2 k$. Summing $1/r$ gives the bound. This does not control the first hit. In fact translating the admissible residue cluster $[0,k-1]$ by a sufficiently large multiple of $T$ produces $k$ consecutive admissible integers, so uniform random spacing cannot be inferred from complete-period density alone.
+
+\section{Improving the upper bound with separated residue groups}
+\begin{theorem}[Proposed strengthened quantitative bound]
+Let $\kappa=\int_0^1\log\lfloor 1/(1-\{1/x\})\rfloor\,dx$. Then
+\[
+ \log n_k\le \frac{k}{\log k}
+ \big(\log\log k+\log\log\log k+\log2-\kappa+o(1)\big).
+\]
+\end{theorem}
+\begin{proof}
+For sufficiently large $k$, put $e=\lfloor k/(2\log k\log\log k)\rfloor$. For each prime construct a residue set $B_p$ modulo a specified prime power such that $e+x-y$ is locally admitted for every ordered pair $x,y\in B_p$. For $p\le3e$, take the singleton $\{0\}$ modulo $p^{H_p}$; for $p>3e$ and $s=k\bmod p\le e$, use the singleton modulo $p^2$. In the latter case $p^2>k$, and the congruence ensures the exceptional branch. For $p>3e$ and $e<s\le2e$, take $B_p=\{0,\ldots,s-e-1\}$ modulo $p$. Its differences after adding $e$ fall in $[0,s)$.
+
+For $p>3e$ and $s\ge2e+1$ put $W=p-s+2e+1$, $c=\lfloor p/W\rfloor$ and
+\[
+ B_p=\bigcup_{j=0}^{c-1}\{jW,\ldots,jW+e\}\pmod p .
+\]
+Here $W\ge2e+2$ and $|B_p|=c(e+1)$. Within a group $e+x-y$ lies in $[0,2e]$. Between groups, the positive magnitude of $x-y$ is in $[W-e,(c-1)W+e]\subseteq[p-s+e+1,s-e-1]$; for the positive sign $e+x-y\in[0,s)$, and for the negative sign wrapping modulo $p$ gives a residue in $[0,s)$. Thus both orientations are legal.
+
+Let $Q$ be the product of the chosen prime-power moduli and $B$ the CRT product. Among $\lfloor Q/|B|\rfloor+1$ translates $B+2kj$ modulo $Q$, two intersect; their ordered difference yields $h=2k(j-i)\ge2k$ with $e+h$ admitted everywhere. Hence $n_k\le e+2k\lfloor Q/|B|\rfloor$.
+
+Write $L_0=\log k$. The baseline large-prime cost is
+\[
+ \sum_{p>3e}\log\frac{p}{e+1}=
+ \frac{k}{L_0}(\log L_0+\log\log L_0+\log2-1+o(1)).
+\]
+This follows from the prime number theorem with its classical error term and $\pi(k)=k/L_0+k/L_0^2+o(k/L_0^2)$; removing $p\le3e$ costs $O(e)=o(k/L_0)$ by the prime-counting bound. The full small-prime prepayment is likewise $O(e)=o(k/L_0)$ because each $H_p\log p\le2\log k$.
+
+For the exceptional primes $p>3e$, $s\le e$, the prime product divides $\binom{k}{e+1}$, since each prime divides a numerator term $k-s$ and none divides $(e+1)!$. Their log modulus cost is at most $2\log\binom{k}{e+1}\le (1+o(1))k/L_0$.
+
+For transition primes $e<s\le2e$, the same numerator-product argument with $\binom{k}{2e+1}$ gives at most $N=O(k/L_0^2)$ such primes. Two distinct primes $p,q>3e>\sqrt k$ cannot share a remainder $s$ because then $pq\mid k-s\le k$. Therefore their extra cost satisfies
+\[
+ \sum\log\frac{e+1}{s-e}\le N\log(e+1)-\log(N!)\le N\big(1+\log((e+1)/N)\big)=o(k/L_0).
+\]
+For the last equality use the bound on $N$ and monotonicity of the right side for $N\le e+1$; the case $N=0$ contributes zero.
+
+Lastly the separated groups save $\sum_{p>3e,\ s\ge2e+1}\log\lfloor p/(p-s+2e+1)\rfloor$. On any compact subinterval of $x=p/k\in(0,1]$ separated from the discontinuities of the floor and the fractional part, $e/p\to0$, and the saving converges to $\log\lfloor 1/(1-\{1/x\})\rfloor$. Finite lower sums and the prime number theorem, followed by monotone truncation, yield a lower bound $(\kappa-o(1))k/L_0$. The integrand is nonnegative and integrable, being bounded by $-\log(1-u)$ in each $u=\{1/x\}\in[0,1)$ interval with density $(m+u)^{-2}$; the sum of the integrals is finite. Combining the prepayments and savings cancels the baseline $-1$ against the exceptional $+1$. The factor $2k$ contributes only $O(\log k)$ on the logarithmic scale.
+\end{proof}
+
+The exact constant is enclosed by the identity
+\[
+ \kappa=\sum_{j\ge2}\log\frac j{j-1}
+ \sum_{m\ge2}\left(\frac1{m-1/j}-\frac1m\right).
+\]
+It follows by decomposing $\log\lfloor(1-u)^{-1}\rfloor$ into thresholds $u\ge1-1/j$, then integrating over each $m$ interval. All terms are nonnegative. The accompanying rational dyadic script verifies 512- and 896-bit outward enclosures using positive geometric series and integral tails. It also checks 102,870 local configurations, 80,902,300 ordered pairs, and 21,777 broken-spacing configurations. These are checks, not the proof of the asymptotic theorem.
+
+
+\begin{lemma}[Local symmetric packing limitation]
+Assume $p>3e$, $s\ge2e+1$ and $d=p-s\ge e$. For every nonempty $B\subseteq\mathbb Z/p\mathbb Z$ satisfying $(e+x-y)\bmod p<s$ for all ordered $x,y\in B$,
+\[
+ |B|\le(e+1)\left\lfloor\frac p{d+e+1}\right\rfloor .
+\]
+\end{lemma}
+\begin{proof}
+Every positive cyclic distance in $[e+1,d+e]$ is forbidden: the reversed orientation wraps to $p+e-\Delta\ge s$. In the cyclically sorted set, each successive gap is therefore either at most $e$ or at least $d+e+1$. A run of small gaps has diameter at most $e$; otherwise the first partial sum exceeding $e$ is at most $2e\le d+e$, a forbidden distance. There must be a large gap, since otherwise a partial sum in the same forbidden interval occurs before making a full circuit. Large gaps separate clusters having at most $e+1$ residues each, and at most $\lfloor p/(d+e+1)\rfloor$ such gaps fit around the circle. A singleton satisfies the bound as well.
+\end{proof}
+The lower construction and this upper bound have the same limiting group count $\lfloor(1-u)^{-1}\rfloor$ at fixed $u=s/p\in(0,1)$ away from transition values, whenever $e/p\to0$. Thus finite local set optimization may improve individual configurations but not this bulk limiting gain in the stated symmetric-packing regime. The proof does not give a restriction on directed differences or on the full admissible set. A separate exact subset search (translation permits fixing $0\in B$) on $p\in\{5,7,11,13,17\}$ checks 84 configurations, 3,140 nodes; the simple lower construction is optimal in 75, and nine have larger sets.
+
+\section{Computational extension}
+The independent C++ search decomposes $n=e+Dt$ with $D=\prod_{p\mid k}p^{U_p(e)+d_p(e)}$. For other primes, the necessary relaxed allowed residues modulo $p^L$ are the ordinary digit classes together with the exceptional class $e\bmod p^L$ when $d_p(e)>0$. Multiplication by $D$ is invertible in these quotients. Two disjoint CRT wheel groups with moduli $A,B$ are selected so that $AB$ exceeds the upper bound for $t$. Their selection uses floating-point cost estimates only, not validity comparisons. For each left residue $a$, the interval condition on $t=a+Aw$ gives exact integer endpoints for $w$. Sorted transformed right residues $(bA^{-1})\bmod B$ are searched in the corresponding translated cyclic interval (split once when it wraps). Every candidate is then checked using the exact full-prime predicates and, if accepted, a separate Legendre valuation test. This is exhaustive below the given candidate endpoint, on all exceptional indices. The source and receipt metadata were independently audited; the endpoint binomial coefficients were independently computed as integers. No external human review or Lean replay of this new code is claimed.
+
+\begin{center}
+\small
+\begin{tabular}{rrlr}
+\toprule
+$k$ & Proposed least $n_k$ & $e$ & Joined candidates\\
+\midrule
+141 & 13707779330338448160260 & 92 & 2,795,856 \\
+142 & 20802890526782891193381 & 37 & 7,016,799 \\
+143 & 12222952933197628394500 & 13 & 18,816,902 \\
+144 & 39071209540312559960126 & 62 & 4,121,888 \\
+145 & 9216419938873357047552 & 52 & 2,350,881 \\
+146 & 9428324015146878167625 & 73 & 2,755,544 \\
+147 & 8462483593895926400016 & 57 & 2,996,919 \\
+148 & 9861606553101110511627 & 11 & 5,405,906 \\
+150 & 635423693674165401600036 & 36 & 1,884,383 \\
+152 & 108134541121419703320651 & 75 & 9,656,678 \\
+153 & 391064794734103732836752 & 32 & 32,833,816 \\
+154 & 6522652645853876376768153 & 153 & 6,387,916 \\
+155 & 67165651568224567200150 & 150 & 6,402,341 \\
+156 & 12793466329289623819086400 & 64 & 16,067,448 \\
+165 & 83261239178864222126784512 & 137 & 12,783,199 \\
+168 & 41933104916394996905545792 & 64 & 7,795,131 \\
+173 & 27810398416234464325036 & 91 & 222,888,906 \\
+\bottomrule
+\end{tabular}
+\end{center}
+All 17 listed values are reproduced by the independent C++ algorithm with 2,582 index rows and 362,960,513 joined candidates. The public continuous table through $140$ and additional primes $149,151,157,163,167$ are credited to Lee. The 17 values listed here do not overlap those additional prime cases. On 28 December a fresh independent audit authenticated all 64 source-manifest members, directly checked all 17 binomial witnesses and recomputed all 2,582 wheel metadata rows. This was a receipt and arithmetic audit, not a new exhaustive search. The cited public table and registry records were checked for overlap on 28 December 2026. No exhaustive worldwide priority claim is made.
+
+
+\section{A limitation of fixed-exception directed all-pairs constructions}
+The symmetric local packing limitation above extends, at leading order, to fully correlated ordered sets. Fix an exceptional index $e$ and a modulus $Q$ divisible by every required local prime-power period. Suppose $b_1,\ldots,b_M$ are distinct residues modulo $Q$ and every directed pair $i<j$ has $e+b_j-b_i$ locally admissible, with the same frozen $e$.  Then
+\begin{theorem}[Directed all-pairs obstruction]
+Along any sequence of such sets as $k\to\infty$,
+\[
+\liminf \frac{\log(Q/M)}{k\log\log k/\log k}\ge1.
+\]
+\end{theorem}
+\begin{proof}
+Reflect $n\mapsto k-1-n$, $e\mapsto k-1-e$ and reverse the ordering; the local ordinary intervals reflect into themselves and the exceptional congruences are preserved. We may assume $e\le(k-1)/2$. Fix $\epsilon\in(0,1)$.
+If $e<k/\log^{1-\epsilon}k$, select primes $p\ge\delta k$ with $\eta\le s/p\le1-\eta$, where $s=k\bmod p$ and $\delta,\eta>0$ are fixed. For large $k$, $p>\sqrt{k}$ and $e<p,s$, so the local ordinary branch is the only possibility. Split residues into $J_p=\lceil p/(p-s+1)\rceil$ consecutive chunks of diameter at most $p-s$. Fix the chunk vector across the chosen primes and keep the original subsequence order. For its residues $x_{p,j}$, a later element must satisfy $x_{p,j}\ge x_{p,i}-e$ for each $i<j$: a decrease larger than $e$ would wrap into the forbidden interval $[s,p)$. Put $R_{p,j}=\max_{i\le j}x_{p,i}$. Split the subsequence whenever any $\lfloor R_{p,j}/(e+1)\rfloor$ changes. At most $1+k^2$ epochs occur. Within each epoch, $x_{p,j}$ occupies at most $2e+1$ consecutive integer values. CRT now gives
+\[
+M\le \frac{Q}{\prod p}(1+k^2)\prod_p J_p(2e+1).
+\]
+There was no independence assumption on the listed residues. By the prime number theorem the selected primes asymptotically have density (relative to $k/\log k$) equal to the measure of $\{\delta\le x\le1:\eta\le\{1/x\}\le1-\eta\}$. The contribution per prime is at least $(1-\epsilon)\log\log k+O_{\delta,\eta}(1)$. Let $\delta,\eta$ tend to zero after the liminf.
+
+If $e\ge k/\log^{1-\epsilon}k$, use primes $k-e/2<p\le k$. Here $s\le e/2$, $L=1$, and $U_p(e)=0$. A nonzero forward difference must lie in $[p-e,p-e+s-1]$; both circular distances of distinct projected points are therefore at least $e-s+1$. The projection has at most $\lfloor p/(e-s+1)\rfloor$ points. The strong prime number theorem guarantees $\gg e/\log k$ such primes, using its classical error estimate. The density loss is $\Omega(e)$, which is larger than $k\log\log k/\log k$ by a factor tending to infinity. Finally let $\epsilon\to0$.
+\end{proof}
+This is a limitation of the all-pairs fixed-$e$ strategy, not a lower bound on $n_k$, and it does not exclude selective pairs, variable exceptional indices, arithmetic counting in a first interval, or other constructions.
+
+\section{Ordered interval counting and finite evidence}
+A useful exact algorithm for the remaining first-hit problem avoids equidistribution assumptions. For signed integer $x$ put $G(x;m,c)=c\lfloor x/m\rfloor+\min(x\bmod m,c)$, $0\le c\le m$. This is the signed prefix count of the ordinary residues. Two ordinary windows can be counted in an arbitrary interval by splitting into blocks of one period and evaluating sums of $G(pj+s;q,t)-G(pj;q,t)$, with the partial end blocks handled directly. Weighted floor sums retain the three moments $\sum f_i,\sum i f_i,\sum f_i^2$ of $f_i=\lfloor(ai+b)/m\rfloor$; interchanging the summation by floor levels gives a Euclidean recursion with logarithmically many arithmetic operations on coprime periods. This is exact for signed endpoints. On a fixed affine CRT fiber, the remaining two ordinary or exceptional prime conditions can similarly be counted before enumerating the remaining coordinates. The number of earlier fibers may still be large.
+
+There is also a necessary sparse failure-mask condition. At horizon $X=\exp(Ck/\log k)$, fix $\delta>0$ and any genuinely admissible $n\le X$ with exception $e$. For every ordinary-window failure at a prime $p\ge\delta k$, the local exceptional branch forces $p^{1+U_p(e)}\mid n-e$. Distinct such primes give at most $O(k/\log^2 k)$ failures and therefore at most $\exp(o(k/\log k))$ possible masks. This does not imply existence: the mandatory divisor, wider prime powers and actual short-interval joint residue distribution still matter.
+
+An archived fixed-rule hybrid computation selected at most three $e$ values by local density at each $k=51,\ldots,80$ and used the interval horizon $\lceil 2/\delta_e\rceil$. All 30 tested $k$ eventually had directly checked witnesses; the archived independent audit checked 63 endpoints. These are finite existence witnesses, not additional minima or a growth theorem. Budget refusals are not negative results. The complete computation logs and explicit selection/coverage rules accompany the finite algorithm supplement. A genuinely uniform first-hit estimate is still missing.
+
+\section{Author and verification disclosure}
+All mathematical claims here are proposed for public preprint review, not as a journal-accepted result. The author directed AI-assisted research and code, with OpenAI ChatGPT (Dot/Gabbie) and Google Gemini (Gem) credited for assistance in mathematical exploration, critique, computation and exposition. Separate AI reviews and exact replay were used; the proofs and source have not been independently reviewed by a human mathematician. This work does not reveal private research-system internals. Previously known results and prior computations are credited; no priority claim is made without a wider audit. No claim is made to have solved the remaining Erd\H{o}s--Selfridge growth question.
+
+\section{Remaining question and provenance}
+The improved construction still has the $\log\log k$ penalty. A one-sided initial interval estimate, not an average over the full CRT period, is the outstanding challenge. No solution of the full Erd\H{o}s problem is claimed. The draft was prepared through AI-assisted mathematical derivations, independent AI review and exact code checks under the author's direction. The author approved this scoped release on 28 December 2026 and takes responsibility for its content.
+
+\begin{thebibliography}{9}
+\bibitem{erdos} P. Erd\H{o}s and J. L. Selfridge, Problem 6447, \emph{American Mathematical Monthly} 90 (1983), 710. \url{https://doi.org/10.2307/2323545}.
+\bibitem{monier} J.-M. Monier, Solution to Problem 6447, \emph{American Mathematical Monthly} 92 (1985), 435--436. \url{https://doi.org/10.2307/2322464}.
+\bibitem{fc} Google DeepMind, Formal Conjectures, Erd\H{o}s problem 1063; linked LEAP formal proof and prior attribution. \url{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1063.lean}.
+\bibitem{lee} P. Lee, \emph{The density of admissible n in Erd\H{o}s--Selfridge problem 1063, with a growth conjecture for n\_k}, 2026; repository, proof notes and data. \url{https://github.com/Paulee314/erdos1063}.
+\bibitem{leeissue} P. Lee, Lean 4 formalization and independent verification of July 2026 terms, issue 1 in Jaybell31/dreamwalk, 23 Oct 2026. \url{https://github.com/Jaybell31/dreamwalk/issues/1}.
+\bibitem{oeis} OEIS Foundation, A389360; table and contributor history, \url{https://oeis.org/A389360}.
+\bibitem{leap} P.-N. Kung et al., \emph{LEAP: Supercharging LLMs for Formal Mathematics with Agentic Frameworks}, 2026, \url{https://arxiv.org/abs/2606.03303}; pinned proof \url{https://github.com/lfsong-google/formal-conjectures/blob/ff33e501bb78a90ae4703e22e052f8bb38e10146/FormalConjectures/ErdosProblems/1063.lean#L5524}.
+\bibitem{white} P. White, upper-bound construction, \url{https://github.com/pw/erdos1063-upper-bound/blob/a28481f5b4bda374086533397269c5b550c759b8/README.md}.
+\bibitem{leepalomar} P. Lee, \emph{Erd\H{o}s Problem 1063: A Lower Bound for $n_k$ and the Structure of the Exceptional Index}, Palomar Registry PALOMAR-2026-10-23-000014 (23 Oct 2026), pinned Lean project \url{https://github.com/Paulee314/erdos1063-lean/tree/ba104cbcf0bb7c555a8b2f0d58018989a08c638e}.
+\bibitem{leung} M. Leung, \emph{Improved Subexponential Upper Bound for Erd\H{o}s Problem 1063}, Palomar Registry PALOMAR-2026-12-10-000006 (10 Dec 2026), registry record \url{https://delphi.science/r/palomar/PALOMAR-2026-12-10-000006}. Registry attribution and statement checked, not independently Lean-replayed.
+\bibitem{mv} H. L. Montgomery and R. C. Vaughan, The large sieve, \emph{Mathematika} 20 (1973), 119--134.
+\end{thebibliography}
+\end{document}

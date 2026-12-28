@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this preprint or its verification code, please cite it as below."
+title: "An adjacent-block resultant obstruction for Erdős problem 1056"
+authors:
+  - family-names: Abelli
+    given-names: Jason
+    orcid: "https://orcid.org/0009-0009-3321-6530"
+version: 1.0.0
+date-released: 2026-12-28
+type: article
+keywords:
+  - "MSC 2020: 11A07"
+  - "MSC 2020: 12E05"
+  - "AI-assisted mathematical research"
+repository-code: "https://github.com/Jaybell31/dreamwalk"
+abstract: "Partial, AI-assisted preprint; independent AI audit and exact computational checks, not human peer review or full solution."

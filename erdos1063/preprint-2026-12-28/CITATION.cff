@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this preprint or its verification code, please cite it as below."
+title: "A sharper upper bound and the exact period in Erdős–Selfridge problem 1063"
+authors:
+  - family-names: Abelli
+    given-names: Jason
+    orcid: "https://orcid.org/0009-0009-3321-6530"
+version: 1.0.0
+date-released: 2026-12-28
+type: article
+keywords:
+  - "MSC 2020: 11B65"
+  - "MSC 2020: 11A05"
+  - "MSC 2020: 11Y55"
+  - "AI-assisted mathematical research"
+repository-code: "https://github.com/Jaybell31/dreamwalk"
+abstract: "Partial, AI-assisted preprint; independent AI audit and exact computational checks, not human peer review or full solution."

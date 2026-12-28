@@ -1,0 +1,2 @@
+# Erdős problem 1056 — partial AI-assisted preprint
+Read note.pdf and note.tex. `python3 -I -S -B verify_witnesses.py` runs the 144 exact integer resultants, historical modular witnesses and incompatible prime-square seam. The quick script also checks the companion #1063 endpoints. This exact finite evidence supports the implementation, not a full solution or external peer review. Author Jason Abelli; AI assistance OpenAI ChatGPT (Dot/Gabbie), Google Gemini (Gem).

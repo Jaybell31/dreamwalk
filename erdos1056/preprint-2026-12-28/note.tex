@@ -1,0 +1,59 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+\newtheorem{theorem}{Theorem}
+\title{An adjacent-block resultant obstruction for Erd\H{o}s problem 1056}
+\author{Jason Abelli\\\small Independent researcher; AI-assisted preprint}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an elementary archimedean proof that two adjacent product-one block polynomials have no common complex root, for every fixed pair of positive block lengths. Their nonzero integer resultant therefore restricts admissible primes to a finite set. An explicit magnitude bound and exact finite computations supply a local sieve. The universal existence of arbitrarily many consecutive intervals with product one modulo a prime remains open; the result is not a new global factorial occupancy exponent.
+\end{abstract}
+\noindent\fbox{\begin{minipage}{0.94\linewidth}\small\textbf{Human verification and scope.} The unbounded problem remains open. The elementary proof is given in full; the standalone Python script checks 144 exact finite resultants and the classical examples, not the universal existence question. Internal independent AI review is not external human peer review. AI assistance: OpenAI ChatGPT (Dot/Gabbie) and Google Gemini (Gem).\end{minipage}}\par\smallskip
+\noindent\textbf{MSC 2020:} 11A07, 12E05.\par
+\section{Problem and statement}
+Erd\H{o}s problem 1056 asks whether for each $k\ge2$ some prime $p$ permits $k$ consecutive nonempty integer intervals whose products are all congruent to $1$ modulo $p$. See the formal problem statement \cite{fc} and Guy (A15) \cite{guy}. For half-open intervals, the classical boundaries $(3,5,8)$ modulo 11 and M\k{a}kowski's $(2,6,12,16)$ modulo 17 \cite{makowski} have lengths $(2,3)$ and $(4,6,4)$, respectively. The nonzero resultants below satisfy $R_{2,3}=11$ and $R_{4,6}=R_{6,4}=4175411480106556$, divisible by $17^2$. This restricts fixed length pairs, not the existence of individual finite-prime examples. Equal nonzero factorial residues give the related Noll--Simmons formulation \cite{noll,fc}. Two consecutive intervals of lengths $m,n$ meeting at the integer boundary $z$ imply
+\[
+ P_m(z)=\prod_{j=1}^{m}(z-j)-1\equiv0\pmod p,
+ \qquad Q_n(z)=\prod_{j=0}^{n-1}(z+j)-1\equiv0\pmod p.
+\]
+\begin{theorem}
+For all $m,n\ge1$, $P_m,Q_n$ have no common complex root. Hence $R_{m,n}=\operatorname{Res}(P_m,Q_n)$ is a nonzero integer and every prime admitting this adjacent length pair divides $R_{m,n}$. Writing $q=m+n$, one has
+\[
+p\le |R_{m,n}|\le 2^{\min(m,n)}q^{mn}.
+\]
+\end{theorem}
+\begin{proof}
+A common root must have a factor of modulus at most one in each product. The centers are an integer in $\{1,\ldots,m\}$ and one in $\{0,-1,\ldots,-(n-1)\}$. Distance greater than two is impossible, and distance two forces the intermediate integer, which makes one factor vanish. The centers must therefore be $1$ and $0$ respectively. Hence $|z-1|,|z|\le1$ and $0\le\operatorname{Re}z\le1$.
+
+If $m=1$ its root is $2$, incompatible with the lens; if $n=1$ its root is $1$, which is not a root of $P_m$. For $n\ge2$, all $|z+j|\ge j$ for $j\ge1$, and consequently $|z|\le1/(n-1)!$. If $z$ is nonreal, all arguments of $z+j$ are strictly of the same sign and
+\[
+0<\left|\sum_{j=0}^{n-1}\arg(z+j)\right|
+\le\frac\pi2+\frac{H_{n-1}}{(n-1)!}\le\frac\pi2+1<2\pi.
+\]
+This contradicts $\prod(z+j)=1$. Thus $z$ is real and strictly between $0$ and $1$.
+
+Odd $m$ is impossible. For even $m\ge2$ the positive magnitude $\prod_{j=1}^m(j-z)$ is strictly decreasing in $z\in(0,1)$ and at $z=1/3$ is at least $10/9$. Thus its root is greater than $1/3$. For $n\ge3$, $\prod_{j=0}^{n-1}(z+j)$ is strictly increasing and at $1/3$ is at least $28/27$, so its root is less than $1/3$. For $n=2$ the root lies in $(1/2,2/3)$. The first product for $m=2$ is $3/4$ at $1/2$, so its root is smaller. For even $m\ge4$ it is at least $280/81$ at $2/3$, so its root is larger. Contradiction in every case.
+
+The monic resultant product formula implies nonzero $R_{m,n}\in\mathbb Z$. For each root $\alpha$ of $P_m$ there is an integer $j\in[1,m]$ with $|\alpha-j|\le1$, so $|\alpha|\le m+1$. Hence $|Q_n(\alpha)|\le q^n+1\le2q^n$, giving $|R_{m,n}|\le 2^m q^{mn}$. Similarly each root $\beta$ of $Q_n$ has $|\beta|\le n$; thus $|P_m(\beta)|\le q^m+1\le 2q^m$. Taking the smaller bound proves the assertion.
+\end{proof}
+
+\section{Scope and finite sieve}
+For example, exact resultants have absolute values $1$ for $(1,1)$, $4$ for $(2,2)$, $11$ for $(2,3)$ and $101$ for $(3,2)$. The root condition modulo a prime is necessary, not automatically sufficient for every integer boundary or a longer chain. For each fixed length pair the eligible primes are therefore finite. Equivalently, if $m,n\le B$, no adjacent pair is possible for $p>2^B(2B)^{B^2}$. A longer chain still requires shared boundaries and actual residue compatibility; pairwise admissibility alone cannot establish a chain. For instance the two length pairs in the classical $p=17$ example admit unique pair starting residues 172 and 108 modulo $17^2$. Since $172+4\not\equiv108\pmod{289}$, neither the pairwise resultant divisibility nor even individual pair lifts extends that triple modulo $289$. This is only a prime-square obstruction, not a disproof modulo 17.
+
+For context, the known factorial occupancy theorem of Garaev, Luca and Shparlinski gives a uniform $O(N^{2/3})$ upper bound in intervals of length $N$ \cite[Theorem~12]{gls}. Our adjacent-pair result does not improve that asymptotic order. Agust\'in-Aquino and Hern\'andez Santiago establish the three-interval infinitude result via congruent factorial tetrads \cite{tetrads}; Martini reports explicit Lean witnesses through $k=13$ \cite{martini}. These results permit changing lengths and are compatible with the fixed-length obstruction, which provides a local algebraic pruning constraint. An exact integer Sylvester-determinant verifier accompanies this note and checks all $144$ pairs with $m,n\le12$, including the displayed examples. These finite checks support the implementation, not the all-length proof. No resolution of the open problem or priority over prior local obstructions is claimed.
+
+\section{Disclosure}
+This preprint was developed under the author's direction using OpenAI ChatGPT (Dot/Gabbie) and Google Gemini (Gem) for mathematical exploration, critique, computation and exposition, with independent AI audit. The author approved the scoped release and takes responsibility for the content. A human external referee has not reviewed it. The work is offered for checking as a scoped partial result, not a claim of a full solution.
+\begin{thebibliography}{9}
+\bibitem{fc} Google DeepMind, Formal Conjectures, Erd\H{o}s Problem 1056, \url{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1056.lean}.
+\bibitem{guy} R. K. Guy, \emph{Unsolved Problems in Number Theory}, 3rd ed., Springer, 2004, problem A15, p.~54. \url{https://doi.org/10.1007/978-0-387-26677-0}.
+\bibitem{makowski} A. M\k{a}kowski, On a number-theoretical problem of Erd\H{o}s, \emph{Elemente der Mathematik} 38(4) (1983), 101--102. \url{https://www.e-periodica.ch/cntmng?pid=edm-001%3A1983%3A38%3A%3A243}.
+\bibitem{noll} L. C. Noll, with C. Simmons, factorial congruence problem, \url{https://www.isthe.com/chongo/tech/math/n-sequence.html}.
+\bibitem{tetrads} O. A. Agust\'in-Aquino and J. Hern\'andez Santiago, \emph{Infinite tetrads of congruent factorials}, 2026, linked Lean project \url{https://github.com/octavioalberto/tetrads}.
+\bibitem{martini} N. F. Martini, partial structural theorems and Lean-verified witnesses, 20 Dec 2026, \url{https://github.com/rolottr/erdos-1056-unit-intervals}.
+\bibitem{gls} M. Z. Garaev, F. Luca, I. E. Shparlinski, Character sums and congruences with $n!$, \emph{Trans. Amer. Math. Soc.} 356 (2004), 5089--5102. \url{https://doi.org/10.1090/S0002-9947-04-03612-8}.
+\end{thebibliography}
+\end{document}
